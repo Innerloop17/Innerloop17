@@ -1,0 +1,39 @@
+name: Generate Language Statistics
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Generate language statistics
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+        run: python assets/generate-language-stats.py
+
+      - name: Generate animated statistics
+        run: python assets/generate-animated-stats.py
+
+      - name: Generate light theme assets
+        run: python assets/make-light-theme.py
+
+      - name: Commit statistics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add assets/languages.svg assets/animated-stats.svg assets/animated-stats-light.svg
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update language statistics"
+            git push
+          fi

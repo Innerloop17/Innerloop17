@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="32" viewBox="0 0 420 32" role="img" aria-labelledby="title">
+<title id="title">INNERLOOP</title>
+<defs><linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3e9ff" stop-opacity="0"/><stop offset=".5" stop-color="#c3e9ff"/><stop offset="1" stop-color="#c3e9ff" stop-opacity="0"/></linearGradient>
+<mask id="letters" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="32"><text x="210" y="20" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="500" letter-spacing="5" fill="white">INNERLOOP</text></mask></defs>
+<path d="M65 16 H124 M296 16 H355" fill="none" stroke="#30363d" stroke-width="1"/>
+<text x="210" y="20" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="500" letter-spacing="5" fill="#8b949e">INNERLOOP</text>
+<g mask="url(#letters)"><rect x="80" y="0" width="65" height="32" fill="url(#shine)"><animate attributeName="x" values="80;80;295;295" keyTimes="0;.22;.65;1" dur="5s" repeatCount="indefinite"/></rect></g>
+</svg>
